@@ -1,0 +1,25 @@
+Here's a comprehensive comparison of load balancers offered by Google Cloud Platform (GCP), Amazon Web Services (AWS), and Microsoft Azure, as of the current date:
+
+| **Feature**                  | **AWS**                                                         | **Azure**                                                    | **GCP**                                                                                       |
+|-------------------------------|-----------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| **Types of Load Balancers**   | - **Classic** (deprecated for new usage)                       | - **Azure Load Balancer**                                   | - **Global HTTP(S) Load Balancer** (L7)                                                     |
+|                               | - **Application (ALB)** (L7)                                   | - **Application Gateway** (L7)                             | - **Regional External HTTP(S)** (L7)                                                       |
+|                               | - **Network (NLB)** (L4)                                       | - **Traffic Manager** (DNS-based global load balancing)     | - **Internal Load Balancers** (L4 and L7)                                                  |
+|                               | - **Gateway Load Balancer (GLB)**                              | - **Azure Front Door** (L7 for global applications)         | - **TCP/SSL Proxy** (L4 regional/global balancing)                                          |
+|                               |                                                               |                                                             | - **Global Load Balancer** supports cross-regional failover.                                |
+| **Protocol Support**          | - HTTP/HTTPS, TCP/UDP, gRPC                                   | - HTTP/HTTPS, TCP, UDP                                     | - HTTP/HTTPS, TCP/UDP, SSL                                                                  |
+| **Global Balancing**          | - Yes, with ALB or NLB                                         | - Yes, with Traffic Manager and Front Door                 | - Native Global VPC with HTTP(S) Load Balancer                                             |
+| **Autoscaling**               | - Supported                                                    | - Supported                                                | - Supported                                                                                 |
+| **Unique Features**           | - ALB integrates with ECS, EKS                                | - Tight integration with Azure services                    | - Global VPC means easier multi-region setup                                                |
+|                               | - Gateway LB handles specialized appliances                   | - Front Door offers CDN-style features                     | - Backend service health is automatically monitored                                         |
+| **Cost**                      | - ALB: $0.0225 per hour + data charges                        | - Based on outbound data transfer and requests             | - Regional: $0.008 per proxy instance per hour + usage charges                              |
+|                               | - NLB: $0.006 per LCU/hour                                    | - Application Gateway based on processed capacity          | - Global: Slightly higher cost per instance compared to AWS ALB                             |
+|                               | - Detailed cost calculator available                          |                                                             |                                                                                               |
+| **Best For**                  | - Highly scalable applications with diverse traffic patterns  | - Apps requiring tight integration with Azure ecosystems   | - Applications needing advanced global routing and multi-region configurations              |
+
+### Key Considerations:
+1. **AWS**: Offers extensive integration with its cloud ecosystem. AWS Application Load Balancer is ideal for microservices, while Network Load Balancer provides high performance for low-latency applications.
+2. **Azure**: Front Door provides CDN-like capabilities, making it optimal for applications with heavy static content needs. Its integration with Azure AD can simplify identity management for load balancing.
+3. **GCP**: Unique in its global load balancing as a default feature, reducing complexity for cross-region deployments.
+
+Each provider has its strengths, so the choice depends on your specific workload, geographic reach, and ecosystem alignment.
